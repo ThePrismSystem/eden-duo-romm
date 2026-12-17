@@ -63,6 +63,7 @@ class AddonViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 val patches = withContext(Dispatchers.IO) {
+                    org.yuzu.yuzu_emu.romm.RomMAddOns.register(currentGame) // RomM
                     NativeLibrary.getPatchesForFile(currentGame.path, currentGame.programId)
                 } ?: return@launch
 

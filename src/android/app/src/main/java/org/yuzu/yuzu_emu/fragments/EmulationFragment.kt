@@ -2766,6 +2766,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
         private fun runEmulation(programIndex: Int, frontendInitiated: Boolean) {
             GameHelper.onEmulationStarting(gamePath, programId)
+            org.yuzu.yuzu_emu.romm.RomMAddOns.registerForBoot(gamePath, programId) // RomM
             try {
                 NativeLibrary.run(gamePath, programIndex, frontendInitiated)
             } finally {
