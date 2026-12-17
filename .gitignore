@@ -67,3 +67,6 @@ vulkansdk*.exe
 
 # Build-time generated external sources
 externals/generated
+
+# RomM: libromm.so staged by externals/RomM-On-Demand/android/build-libromm.sh
+/src/android/romm/

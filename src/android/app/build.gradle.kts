@@ -63,7 +63,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.eden.eden_emulator"
+        applicationId = "io.github.theprismsystem.edenduoromm" // RomM: installs beside Eden Duo
         minSdk = 24
         targetSdk = 36
         versionName = getGitVersion()
@@ -182,7 +182,7 @@ android {
     flavorDimensions.add("version")
     productFlavors {
         create("mainline") {
-            manifestPlaceholders += mapOf("appNameBase" to "Eden")
+            manifestPlaceholders += mapOf("appNameBase" to "Eden Duo RomM") // RomM
             dimension = "version"
             isDefault = true
             minSdk = 33
@@ -273,6 +273,7 @@ android {
         named("main") {
             java.srcDir("${edenDir}/externals/generated/sdl/java")
             kotlin.srcDir("${edenDir}/externals/generated/sdl/java")
+            jniLibs.srcDir("../romm/sdk/lib") // RomM: libromm.so from build-libromm.sh
         }
     }
 }
@@ -327,6 +328,7 @@ play {
 }
 
 dependencies {
+    implementation(project(":romm-kit")) // RomM
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
