@@ -70,6 +70,7 @@ class GamesViewModel : ViewModel() {
 
         getGameDirsAndExternalContent()
         reloadGames(directoriesChanged = false, firstStartup = true)
+        org.yuzu.yuzu_emu.romm.RomMLibrary.watchRescans(viewModelScope, isReloading) { reloadGames(false) } // RomM
     }
 
     fun setGames(games: List<Game>) {
@@ -135,7 +136,7 @@ class GamesViewModel : ViewModel() {
                                         YuzuApplication.appContext,
                                         Uri.parse(game.path)
                                     )?.exists()
-                                if (gameExists == true) {
+                                if (gameExists == true || org.yuzu.yuzu_emu.romm.RomMLibrary.isRomMGame(game)) { // RomM
                                     deserializedGames.add(game)
                                 }
                             }
