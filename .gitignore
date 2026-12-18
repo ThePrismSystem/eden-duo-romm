@@ -70,3 +70,6 @@ externals/generated
 
 # RomM: libromm.so staged by externals/RomM-On-Demand/android/build-libromm.sh
 /src/android/romm/
+
+# Local planning documents
+docs/superpowers/
