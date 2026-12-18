@@ -753,6 +753,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding?.overlayContainer?.let { io.github.theprismsystem.romm.ui.RomMLaunchBar.addTo(it) } // RomM
         if (requireActivity().isFinishing) {
             return
         }
