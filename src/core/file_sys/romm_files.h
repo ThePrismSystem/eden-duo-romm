@@ -18,6 +18,11 @@ using Opener = std::function<VirtualFile(std::string_view path)>;
 
 void SetOpener(Opener opener);
 
+// Calls `listener` at the end of each frame of the game, for noting slow frames while streaming.
+using FrameListener = void (*)();
+void SetFrameListener(FrameListener listener);
+void FrameShown();
+
 // The streamed file at a romm:// path, or nullptr for any other path or one that can't open.
 VirtualFile Open(std::string_view path);
 
