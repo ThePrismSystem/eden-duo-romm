@@ -4,6 +4,7 @@
 package org.yuzu.yuzu_emu.romm
 
 import android.util.Log
+import io.github.theprismsystem.romm.RomMCatalog
 import io.github.theprismsystem.romm.RomMFile
 import io.github.theprismsystem.romm.RomMManager
 import io.github.theprismsystem.romm.RomMPaths
@@ -13,12 +14,11 @@ import org.yuzu.yuzu_emu.NativeLibrary
 import org.yuzu.yuzu_emu.model.Game
 
 object RomMAddOnRules {
-    private val CATEGORIES = setOf("update", "dlc")
     private val CONTAINERS = setOf("nsp", "nsz", "xci", "xcz")
 
     /** A RomM game's updates and DLC: the containers in its update and DLC folders. */
     fun addOns(files: List<RomMFile>, romId: Long): List<RomMFile> =
-        files.filter { it.romId == romId && it.category in CATEGORIES && RomMPaths.hasExtension(it.filename, CONTAINERS) }
+        files.filter { it.romId == romId && it.category in RomMCatalog.ADD_ON_CATEGORIES && RomMPaths.hasExtension(it.filename, CONTAINERS) }
 }
 
 /**
