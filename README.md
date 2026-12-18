@@ -14,6 +14,27 @@
 
 ---
 
+## This fork: Eden Duo RomM
+
+Eden Duo RomM adds [RomM](https://github.com/rommapp/romm) to Eden Duo. Sign in to your RomM server under Settings > RomM, and the Switch games in your RomM library show up in the game list beside the ones on the device. They stream while you play, through [RomM-On-Demand](https://github.com/ThePrismSystem/RomM-On-Demand), so nothing has to be copied to the device first.
+
+- Updates and DLC in a RomM game's folder are streamed too, for streamed games and for games on the device. A game that is both on the device and in RomM shows once, as the local copy.
+- Saves sync with RomM for the active user profile. RomM's save comes down before the game starts and the device's save goes up when it stops. When RomM has a save this device hasn't seen, you pick which one to play with; "RomM saves" in a game's properties opens the same choice at any time.
+- Streamed data stays in a RAM cache (1 to 8 GB) and a storage cache (1 to 20 GB, on internal storage or an SD card). A game that fits in the storage cache is downloaded whole while you play.
+- "Show RomM Streaming Stats", with the performance overlay options, shows how much of the game is cached, the download speed and any waits on the network.
+
+It installs beside Eden Duo as its own app (`io.github.theprismsystem.edenduoromm`), and its updater follows this repository's releases. Release tags name the Eden Duo release they are based on, such as `v1.4.2-romm.1`.
+
+To build it you need the Android SDK with NDK 30.0.16248370 and CMake 3.31.6, Java 17, Ninja and glslang (`glslangValidator`):
+
+```sh
+git submodule update --init
+externals/RomM-On-Demand/android/build-libromm.sh arm64-v8a src/android/romm/sdk
+cd src/android && ./gradlew assembleMainlineRelease
+```
+
+---
+
 Eden Duo is a fork of the [Eden](https://git.eden-emu.dev/eden-emu/eden) Switch emulator for Android. On a device with two screens, such as the AYN Thor, the game runs on the top screen as usual and the bottom screen shows a touch **companion** for the game you are playing. On a phone, tablet or foldable, the game and the companion share one screen. A companion shows maps, party and inventory menus, status, and more, all driven by the running game's live state.
 
 Companions are separate, installable **`.dsmod.zip` packages**, one per game, so a companion can be updated without updating the emulator. This repository holds the emulator source code and the Eden Duo APK. Companion packages, their documentation and screenshots live in **[Eden Duo Companions](https://github.com/igawa6/eden-duo-companions)**.
