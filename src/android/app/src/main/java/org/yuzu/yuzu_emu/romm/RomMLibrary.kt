@@ -9,6 +9,7 @@ import io.github.theprismsystem.romm.RomMCovers
 import io.github.theprismsystem.romm.RomMFile
 import io.github.theprismsystem.romm.RomMManager
 import io.github.theprismsystem.romm.RomMPaths
+import io.github.theprismsystem.romm.sync.RomMSaveSync
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -40,6 +41,7 @@ object RomMLibrary {
 
     /** Starts RomM with Eden as its host; called once from the application. */
     fun initialize(context: Context) {
+        RomMSaveSync.install(EdenSaveAdapter)
         RomMManager.initialize(context, EdenRomMHost)
     }
 
@@ -87,6 +89,10 @@ object RomMLibrary {
         }
         return RomMLibraryRules.remoteGames(local, catalog, ids)
     }
+
+    /** A RomM game's title ID, from its file name or as read from the game; null if unknown. */
+    fun titleIdFor(path: String): String? =
+        RomMManager.fileForPath(path)?.let { RomMLibraryRules.titleId(it, ids()) }
 
     /** The RomM ROM a game's saves, updates and DLC belong to: its own, or the one sharing its title ID. */
     fun romIdFor(game: Game): Long? =
