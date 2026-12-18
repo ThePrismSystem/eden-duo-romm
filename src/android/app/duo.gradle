@@ -15,7 +15,7 @@ def isNightly = providers.gradleProperty('nightly').getOrNull() == 'true'
 
 android {
     defaultConfig {
-        applicationId = 'dev.igawa6.edenduo'
+        applicationId = 'io.github.theprismsystem.edenduoromm' // RomM: installs beside Eden Duo
         // Eden Duo release version (shown to users); versionCode stays upstream's time-based
         // value so every new build installs as an update.
         versionName = '1.4.2'
@@ -61,7 +61,7 @@ android {
     }
 
     productFlavors.getByName('mainline') {
-        manifestPlaceholders['appNameBase'] = 'Eden Duo'
+        manifestPlaceholders['appNameBase'] = 'Eden Duo RomM' // RomM
     }
 
     productFlavors.all { flavor ->

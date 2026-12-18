@@ -63,7 +63,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.theprismsystem.edenduoromm" // RomM: installs beside Eden Duo
+        applicationId = "dev.eden.eden_emulator"
         minSdk = 24
         targetSdk = 36
         versionName = getGitVersion()
@@ -182,7 +182,7 @@ android {
     flavorDimensions.add("version")
     productFlavors {
         create("mainline") {
-            manifestPlaceholders += mapOf("appNameBase" to "Eden Duo RomM") // RomM
+            manifestPlaceholders += mapOf("appNameBase" to "Eden")
             dimension = "version"
             isDefault = true
             minSdk = 33
