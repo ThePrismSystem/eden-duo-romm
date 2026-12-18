@@ -5,7 +5,10 @@ package org.yuzu.yuzu_emu.romm
 
 import io.github.theprismsystem.romm.RomMFile
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.yuzu.yuzu_emu.model.Game
 
@@ -74,5 +77,29 @@ class RomMLibraryRulesTest {
             file(5, "Game [0100000000010000].nca", romId = 9),
         )
         assertEquals(listOf(1L), RomMLibraryRules.games(files).map { it.fileId })
+    }
+
+    @Test
+    fun aGamesOwnIconIsUsedWithoutAskingForRomMsCover() {
+        val own = byteArrayOf(1, 2)
+        assertSame(own, RomMLibraryRules.iconOrCover(own) { throw AssertionError("asked for the cover") })
+    }
+
+    @Test
+    fun aGameWithoutAReadableIconShowsRomMsCover() {
+        val cover = byteArrayOf(3)
+        assertSame(cover, RomMLibraryRules.iconOrCover(ByteArray(0)) { cover })
+        assertEquals(0, RomMLibraryRules.iconOrCover(ByteArray(0)) { null }.size)
+    }
+
+    @Test
+    fun aRomMGameIsPlayableWithoutAFileOnTheDevice() {
+        assertTrue(RomMLibraryRules.isPlayable("romm://2/Zelda [01007EF00011E000].nsp") { throw AssertionError("asked the device") })
+    }
+
+    @Test
+    fun aGameOnTheDeviceIsPlayableWhileItsFileIsThere() {
+        assertTrue(RomMLibraryRules.isPlayable("content://games/Zelda.nsp") { true })
+        assertFalse(RomMLibraryRules.isPlayable("content://games/Zelda.nsp") { false })
     }
 }

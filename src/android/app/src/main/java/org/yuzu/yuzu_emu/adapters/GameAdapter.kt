@@ -236,10 +236,10 @@ class GameAdapter(private val activity: AppCompatActivity) :
         }
 
         fun onClick(game: Game) {
-            val gameExists = DocumentFile.fromSingleUri(
+            val gameExists = org.yuzu.yuzu_emu.romm.RomMLibraryRules.isPlayable(game.path) { DocumentFile.fromSingleUri( // RomM
                 YuzuApplication.appContext,
                 game.path.toUri()
-            )?.exists() == true
+            )?.exists() == true } // RomM
 
             if (!gameExists) {
                 Toast.makeText(

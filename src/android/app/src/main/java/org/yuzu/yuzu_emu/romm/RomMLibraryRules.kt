@@ -21,6 +21,13 @@ object RomMLibraryRules {
 
     fun isSupportedFileName(name: String): Boolean = RomMPaths.hasExtension(name, STREAMABLE_EXTENSIONS)
 
+    /** Whether a listed game can be started: RomM games are streamed, so they have no file to look for. */
+    fun isPlayable(path: String, isOnDevice: () -> Boolean): Boolean = RomMPaths.isRomMPath(path) || isOnDevice()
+
+    /** A game's own square icon, like every other game in the list, or RomM's cover if it can't be read. */
+    fun iconOrCover(icon: ByteArray, cover: () -> ByteArray?): ByteArray =
+        if (icon.isNotEmpty()) icon else cover() ?: icon
+
     /** The title ID in a file name's `[01XXXXXXXXXXXXXX]` tag, upper-cased; null without one. */
     fun titleIdFromFileName(name: String): String? = TITLE_ID.find(name)?.groupValues?.get(1)?.uppercase()
 

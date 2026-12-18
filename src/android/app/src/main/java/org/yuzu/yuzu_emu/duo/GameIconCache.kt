@@ -26,11 +26,13 @@ object GameIconCache {
         return File(directory, digest.joinToString("") { "%02x".format(it) } + ".icon")
     }
 
+    fun has(game: Game): Boolean = fileFor(game).isFile // RomM
+
     /** The cached icon, else the icon read from the game file (cached for next time). */
     fun read(game: Game): ByteArray {
-        org.yuzu.yuzu_emu.romm.RomMLibrary.coverBytes(game)?.let { return it } // RomM
         val file = fileFor(game)
         runCatching { file.readBytes() }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
+        if (org.yuzu.yuzu_emu.romm.RomMLibrary.isRomMGame(game)) return org.yuzu.yuzu_emu.romm.RomMLibrary.iconBytes(game) // RomM
         val data = runCatching { NativeLibrary.readGameIcon(game.path) }.getOrNull()
             ?.takeIf { it.isNotEmpty() }
             ?: GameMetadata.getIcon(game.path)
