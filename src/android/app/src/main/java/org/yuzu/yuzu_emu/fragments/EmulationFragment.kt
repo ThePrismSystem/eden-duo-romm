@@ -313,7 +313,10 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
     private fun resolveIntentGameAsync(uri: Uri) {
         intentGameResolveJob = lifecycleScope.launch {
             val resolvedGame = withContext(Dispatchers.IO) {
-                runCatching { GameHelper.getGame(uri, false) }
+                runCatching {
+                    org.yuzu.yuzu_emu.romm.RomMLibrary.gameAt(uri.toString()) // RomM
+                        ?: GameHelper.getGame(uri, false)
+                }
                     .onFailure {
                         Log.error("[EmulationFragment] Failed to resolve intent game: ${it.message}")
                     }

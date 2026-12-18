@@ -59,6 +59,32 @@ class RomMLibraryRulesTest {
     }
 
     @Test
+    fun findsTheGameAShortcutOpens() {
+        val local = "content://games/Odyssey.nsp"
+        val catalog = listOf(
+            file(1, "Super Mario Odyssey [0100000000010000].nsp", romName = "Super Mario Odyssey"),
+            file(2, "What's #1? 100% (v1.2).nsp"),
+        )
+        val game = RomMLibraryRules.gameAt("romm://1/Super Mario Odyssey [0100000000010000].nsp", catalog, emptyMap())
+        assertEquals("Super Mario Odyssey", game?.title)
+        assertEquals("0100000000010000", game?.programIdHex)
+        assertEquals(
+            "0100000000020000",
+            RomMLibraryRules.gameAt(catalog[1].path, catalog, mapOf(2L to "0100000000020000"))?.programIdHex,
+        )
+        assertNull(RomMLibraryRules.gameAt("romm://3/Gone.nsp", catalog, emptyMap()))
+        assertNull(RomMLibraryRules.gameAt(local, catalog, emptyMap()))
+    }
+
+    @Test
+    fun readsTheFileNameOfARomMPath() {
+        assertEquals("Zelda [01007EF00011E000].nsp", RomMLibraryRules.fileName("romm://2/Zelda [01007EF00011E000].nsp"))
+        assertEquals("What's #1? 100% (v1.2).nsp", RomMLibraryRules.fileName("romm://2/What's #1? 100% (v1.2).nsp"))
+        assertNull(RomMLibraryRules.fileName("content://games/Odyssey.nsp"))
+        assertNull(RomMLibraryRules.fileName("file:///sdcard/Odyssey.nsp"))
+    }
+
+    @Test
     fun romMGameWithoutATitleIdStaysListed() {
         val catalog = listOf(file(3, "Homebrew Thing (v1.2).nsp"))
         val remote = RomMLibraryRules.remoteGames(emptyList(), catalog, emptyMap())

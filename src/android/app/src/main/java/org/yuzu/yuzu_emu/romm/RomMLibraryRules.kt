@@ -49,6 +49,15 @@ object RomMLibraryRules {
         programId = titleId?.toLong(16)?.toString() ?: UNKNOWN_PROGRAM_ID,
     )
 
+    /** The game at a RomM path; null if it isn't in the catalog, or for any other path. */
+    fun gameAt(path: String, catalog: List<RomMFile>, read: Map<Long, String>): Game? {
+        val id = RomMPaths.fileId(path) ?: return null
+        return catalog.firstOrNull { it.fileId == id }?.let { gameFor(it, titleId(it, read)) }
+    }
+
+    /** The file name in a RomM path; null for any other path. */
+    fun fileName(path: String): String? = path.takeIf(RomMPaths::isRomMPath)?.substringAfterLast('/')
+
     private fun localKey(game: Game): String? = game.programIdHex.takeIf { it.length == 16 }
 
     /** The RomM games to add to the list: every RomM game except those also on the device. */

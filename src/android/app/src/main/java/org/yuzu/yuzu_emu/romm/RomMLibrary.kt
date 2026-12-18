@@ -96,6 +96,16 @@ object RomMLibrary {
         return games
     }
 
+    /**
+     * The RomM game a home screen shortcut or another app opens, from the stored catalog, as RomM
+     * only connects when the game boots; null for any other path. Blocking.
+     */
+    fun gameAt(path: String): Game? {
+        if (!RomMPaths.isRomMPath(path) || !RomMManager.isInitialized) return null
+        RomMManager.gamePaths()
+        return RomMLibraryRules.gameAt(path, RomMManager.catalog, ids())
+    }
+
     /** A RomM game's title ID, from its file name or as read from the game; null if unknown. */
     fun titleIdFor(path: String): String? =
         RomMManager.fileForPath(path)?.let { RomMLibraryRules.titleId(it, ids()) }
