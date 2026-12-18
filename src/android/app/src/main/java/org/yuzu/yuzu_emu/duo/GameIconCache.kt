@@ -28,6 +28,7 @@ object GameIconCache {
 
     /** The cached icon, else the icon read from the game file (cached for next time). */
     fun read(game: Game): ByteArray {
+        org.yuzu.yuzu_emu.romm.RomMLibrary.coverBytes(game)?.let { return it } // RomM
         val file = fileFor(game)
         runCatching { file.readBytes() }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
         val data = runCatching { NativeLibrary.readGameIcon(game.path) }.getOrNull()

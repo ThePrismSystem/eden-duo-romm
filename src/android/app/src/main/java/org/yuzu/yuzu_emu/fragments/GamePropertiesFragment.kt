@@ -353,6 +353,8 @@ class GamePropertiesFragment : Fragment() {
                 )
             }
 
+            org.yuzu.yuzu_emu.romm.RomMSavesProperty.create(this@GamePropertiesFragment, args.game)?.let { add(it) } // RomM
+
             if (GpuDriverHelper.supportsCustomDriverLoading()) {
                 add(
                     SubmenuProperty(

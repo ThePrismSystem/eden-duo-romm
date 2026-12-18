@@ -76,6 +76,7 @@ class YuzuApplication : Application() {
         ControllerNavigationGlobalHook.install(this)
 
         createNotificationChannels()
+        org.yuzu.yuzu_emu.romm.RomMLibrary.initialize(this) // RomM
     }
 
     companion object {

@@ -596,6 +596,7 @@ class SettingsFragmentPresenter(
             add(IntSetting.BAT_TEMPERATURE_UNIT.key)
             add(BooleanSetting.SHOW_POWER_INFO.key)
             add(BooleanSetting.SHOW_SHADERS_BUILDING.key)
+            add(org.yuzu.yuzu_emu.romm.RomMStatsSetting.item()) // RomM
         }
     }
 

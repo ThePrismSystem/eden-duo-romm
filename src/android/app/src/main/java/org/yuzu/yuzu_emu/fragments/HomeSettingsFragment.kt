@@ -80,6 +80,7 @@ class HomeSettingsFragment : Fragment() {
         binding.toolbarHomeSettings.title = getString(R.string.preferences_settings)
 
         val optionsList: MutableList<HomeSetting> = mutableListOf<HomeSetting>().apply {
+            add(org.yuzu.yuzu_emu.romm.RomMLibrary.homeSetting(requireContext())) // RomM
             add(
                 HomeSetting(
                     R.string.advanced_settings,

@@ -209,12 +209,22 @@
 
     </FrameLayout>
 
+    <!-- RomM: progress while the game list reads RomM games -->
+    <io.github.theprismsystem.romm.ui.RomMScanBar
+        android:id="@+id/romm_scan_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="15dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/frame_search" />
+
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_refresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/frame_search"
+        app:layout_constraintTop_toBottomOf="@id/romm_scan_bar"
         app:layout_constraintBottom_toBottomOf="parent"
         >
 

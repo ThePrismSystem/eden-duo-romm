@@ -161,6 +161,8 @@ object GameHelper {
             NativeConfig.setGameDirs(gameDirs.toTypedArray())
         }
 
+        games.addAll(org.yuzu.yuzu_emu.romm.RomMLibrary.remoteGames(games)) // RomM
+
         // Cache list of games found on disk
         val serializedGames = mutableSetOf<String>()
         games.forEach {

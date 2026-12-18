@@ -1,0 +1,3 @@
+[submodule "externals/RomM-On-Demand"]
+	path = externals/RomM-On-Demand
+	url = https://github.com/ThePrismSystem/RomM-On-Demand.git

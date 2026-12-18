@@ -1,0 +1,98 @@
+# Builds Eden Duo RomM (arm64) for pull requests, main and release tags, and attaches the APK to the
+# run. A tag named after the Eden Duo release it's based on, then -romm. and a number (such as
+# v1.4.2-romm.1), also publishes the APK as a GitHub release, which the in-app updater offers.
+name: Android
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*-romm.*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NDK_VERSION: 30.0.16248370
+  CMAKE_VERSION: 3.31.6
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The version name comes from the nearest tag.
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Install the Android NDK, CMake, Ninja and glslang
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ninja-build glslang-tools
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null
+          "$sdkmanager" --install "ndk;$NDK_VERSION" "cmake;$CMAKE_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: Cache vcpkg
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/romm-kit/vcpkg
+            ~/.cache/vcpkg/archives
+          key: vcpkg-${{ hashFiles('externals/RomM-On-Demand/packaging/common/vcpkg-revision.txt', 'externals/RomM-On-Demand/android/build-libromm.sh') }}
+
+      - name: Build RomM-On-Demand
+        run: externals/RomM-On-Demand/android/build-libromm.sh arm64-v8a src/android/romm/sdk
+
+      - name: Build the APK
+        working-directory: src/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [[ -n "$KEYSTORE_BASE64" ]]; then
+            base64 -d <<< "$KEYSTORE_BASE64" > "$RUNNER_TEMP/release.jks"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "Release tags need the signing secrets" >&2
+            exit 1
+          fi
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            export GIT_TAG_NAME="${GITHUB_REF_NAME#v}"
+          fi
+          ./gradlew --no-daemon assembleMainlineRelease \
+            -PYUZU_ANDROID_ARGS="-DCMAKE_JOB_POOLS=compile=4 -DCMAKE_JOB_POOL_COMPILE=compile"
+          rm -f "$RUNNER_TEMP/release.jks"
+          version="${GIT_TAG_NAME:-$(git describe --always --long | sed -E 's/(-0)?-[^-]+$//')}"
+          cp app/build/outputs/apk/mainline/release/*.apk "$GITHUB_WORKSPACE/EdenDuo-${version#v}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eden-duo-romm-apk
+          path: EdenDuo-*.apk
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" EdenDuo-*.apk --repo "$GITHUB_REPOSITORY"
+          --title "Eden Duo RomM ${GITHUB_REF_NAME#v}" --generate-notes
+          --notes "Eden Duo ${GITHUB_REF_NAME%-romm*} with RomM streaming and save sync, for Android (arm64).
+          It installs next to Eden Duo."

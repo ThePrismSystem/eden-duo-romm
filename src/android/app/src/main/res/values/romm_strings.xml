@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: Copyright 2026 Eden Duo RomM contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- RomM: Eden's own wording for the RomM kit's screens. -->
+<resources>
+    <string name="romm_settings_description">Stream games, updates and DLC from your RomM server and sync saves with it</string>
+    <string name="romm_step_found">Found %1$d Switch games</string>
+    <string name="romm_sync_saves_description">Save data of every game that is also in your RomM library, for the active user profile.</string>
+</resources>

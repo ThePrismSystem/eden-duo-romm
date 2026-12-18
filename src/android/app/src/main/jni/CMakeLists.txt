@@ -45,6 +45,11 @@ endif()
 # Eden Duo: dual-screen session hooks and JNI entry points. Developer builds read EDEN_DSMOD_*
 # switches from <user dir>/dsmod_env.txt (dsmod_native.cpp).
 target_sources(yuzu-android PRIVATE dsmod_native.cpp dsmod_native.h)
+
+# RomM: stream games from a RomM server through RomM-On-Demand (externals/RomM-On-Demand).
+include(${CMAKE_SOURCE_DIR}/externals/RomM-On-Demand/android/native/RomMKit.cmake) # RomM
+romm_kit_add(yuzu-android ${CMAKE_SOURCE_DIR}/src/android/romm/sdk/lib/${ANDROID_ABI}/libromm.so) # RomM
+target_sources(yuzu-android PRIVATE romm/RomMEden.cpp romm/RomMVfsFile.cpp romm/RomMVfsFile.h) # RomM
 target_compile_definitions(yuzu-android PRIVATE
     EDEN_DSMOD_BUILD_DEV_TOOLS=$<BOOL:${EDEN_DSMOD_BUILD_DEV_TOOLS}>)
 

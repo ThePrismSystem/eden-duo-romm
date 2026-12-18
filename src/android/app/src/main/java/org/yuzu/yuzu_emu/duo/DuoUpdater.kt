@@ -61,7 +61,7 @@ object DuoUpdater {
     private const val MAX_APK_BYTES = 256L * 1024 * 1024
 
     /** The published app id; dev builds (.dev) cannot install a release over themselves. */
-    private const val RELEASE_PACKAGE = "dev.igawa6.edenduo"
+    private const val RELEASE_PACKAGE = "io.github.theprismsystem.edenduoromm" // RomM
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
@@ -506,6 +506,6 @@ class DuoInstallReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION = "dev.igawa6.edenduo.UPDATE_INSTALL_STATUS"
+        const val ACTION = "io.github.theprismsystem.edenduoromm.UPDATE_INSTALL_STATUS" // RomM
     }
 }

@@ -1949,6 +1949,7 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
                         binding.showStatsOverlayText.setBackgroundResource(0)
                     }
 
+                    org.yuzu.yuzu_emu.romm.RomMStatsSetting.appendTo(sb) // RomM
                     binding.showStatsOverlayText.text = sb.toString()
                 }
                 perfStatsUpdateHandler.postDelayed(perfStatsRunnable!!, 800)
@@ -2766,10 +2767,13 @@ class EmulationFragment : Fragment(), SurfaceHolder.Callback {
 
         private fun runEmulation(programIndex: Int, frontendInitiated: Boolean) {
             GameHelper.onEmulationStarting(gamePath, programId)
+            org.yuzu.yuzu_emu.romm.RomMBoot.beforeBoot(gamePath) // RomM
+            org.yuzu.yuzu_emu.romm.RomMAddOns.registerForBoot(gamePath, programId) // RomM
             try {
                 NativeLibrary.run(gamePath, programIndex, frontendInitiated)
             } finally {
                 GameHelper.onEmulationStopped()
+                org.yuzu.yuzu_emu.romm.RomMBoot.afterExit(gamePath) // RomM
             }
         }
 
