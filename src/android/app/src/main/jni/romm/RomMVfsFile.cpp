@@ -59,6 +59,7 @@ void InstallEdenOpener() {
         const auto slash = path.rfind('/');
         return std::make_shared<VfsFile>(std::move(file), std::string(path.substr(slash + 1)));
     });
+    FileSys::RomM::SetFrameListener(FrameShown);
 }
 
 } // namespace RomM

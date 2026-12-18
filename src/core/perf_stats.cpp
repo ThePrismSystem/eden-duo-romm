@@ -16,6 +16,7 @@
 #include "common/fs/fs.h"
 #include "common/fs/path_util.h"
 #include "common/settings.h"
+#include "core/file_sys/romm_files.h" // RomM
 #include "core/perf_stats.h"
 
 using namespace std::chrono_literals;
@@ -87,6 +88,7 @@ void PerfStats::EndSystemFrame() {
 void PerfStats::EndGameFrame() {
     game_frames.fetch_add(1, std::memory_order_relaxed);
     total_game_frames.fetch_add(1, std::memory_order_relaxed); // Eden Duo: GetTotals
+    FileSys::RomM::FrameShown(); // RomM
 }
 
 // Eden Duo

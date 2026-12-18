@@ -3,6 +3,7 @@
 
 #include "core/file_sys/romm_files.h"
 
+#include <atomic>
 #include <mutex>
 #include <utility>
 
@@ -20,12 +21,24 @@ Registry& GetRegistry() {
     static Registry registry;
     return registry;
 }
+
+std::atomic<FrameListener> frame_listener{nullptr};
 } // namespace
 
 void SetOpener(Opener new_opener) {
     auto& registry = GetRegistry();
     std::scoped_lock lock{registry.mutex};
     registry.opener = std::move(new_opener);
+}
+
+void SetFrameListener(FrameListener listener) {
+    frame_listener.store(listener);
+}
+
+void FrameShown() {
+    if (const auto listener = frame_listener.load(std::memory_order_relaxed)) {
+        listener();
+    }
 }
 
 VirtualFile Open(std::string_view path) {
