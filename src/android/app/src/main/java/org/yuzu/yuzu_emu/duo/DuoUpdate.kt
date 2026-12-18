@@ -13,7 +13,7 @@ import java.math.BigInteger
  * (duo.gradle) because it reads upstream Eden's feed.
  */
 object DuoUpdate {
-    const val REPOSITORY = "igawa6/eden-duo"
+    const val REPOSITORY = "ThePrismSystem/eden-duo-romm" // RomM: releases of this fork
     const val LATEST_URL = "https://api.github.com/repos/$REPOSITORY/releases/latest"
     private const val DOWNLOAD_PREFIX = "https://github.com/$REPOSITORY/releases/download/"
 
