@@ -3,6 +3,7 @@
 
 package org.yuzu.yuzu_emu.romm
 
+import android.os.SystemClock
 import android.util.Log
 import io.github.theprismsystem.romm.RomMCatalog
 import io.github.theprismsystem.romm.RomMFile
@@ -37,25 +38,36 @@ object RomMAddOns {
         return RomMAddOnRules.addOns(RomMManager.filesOfRom(romId), romId)
     }
 
-    /** Adds the game's RomM updates and DLC to Eden's content; blocking, never on the main thread. */
-    fun register(game: Game) = register(game.path, game.programIdHex)
+    private val loader = RomMAddOnLoader(::connect, ::add)
 
-    fun register(gamePath: String, programIdHex: String) {
-        val addOns = files(gamePath, programIdHex)
-        if (addOns.isEmpty()) return
-        val connected = runBlocking { withTimeoutOrNull(CONNECT_TIMEOUT_MS) { RomMManager.ensureConnected() } } == true
-        if (!connected) {
-            Log.w(TAG, "RomM is unreachable; ${addOns.size} updates and DLC not added")
-            return
-        }
-        for (file in addOns) NativeLibrary.addFileToFilesystemProvider(file.path)
+    /** How far the Add-ons screen's updates and DLC are. */
+    val state get() = loader.state
+
+    /** Adds the game's RomM updates and DLC for its Add-ons screen; blocking, never on the main thread. */
+    fun register(game: Game) = loader.load(files(game.path, game.programIdHex).map { it.path })
+
+    /** Called when Eden clears its content. */
+    fun onContentCleared() = loader.forget()
+
+    private fun connect(): Boolean =
+        (runBlocking { withTimeoutOrNull(CONNECT_TIMEOUT_MS) { RomMManager.ensureConnected() } } == true)
+            .also { if (!it) Log.w(TAG, "RomM is unreachable; updates and DLC not added") }
+
+    private fun add(path: String) {
+        val started = SystemClock.elapsedRealtime()
+        NativeLibrary.addFileToFilesystemProvider(path)
+        Log.i(TAG, "Added ${path.substringAfterLast('/')} in ${SystemClock.elapsedRealtime() - started} ms")
     }
 
     /** Called on the emulation thread before the game boots. */
     fun registerForBoot(gamePath: String, programId: String) {
         val id = programId.toLongOrNull() ?: 0L
         val hex = if (id == 0L) "0" else id.toString(HEX).uppercase().padStart(TITLE_ID_LENGTH, '0')
-        runCatching { register(gamePath, hex) }.onFailure { Log.w(TAG, "Adding RomM updates failed: ${it.message}") }
+        runCatching {
+            val addOns = files(gamePath, hex)
+            // All of them, whatever the Add-ons screen added: the game needs every one it can have.
+            if (addOns.isNotEmpty() && connect()) addOns.forEach { add(it.path) }
+        }.onFailure { Log.w(TAG, "Adding RomM updates failed: ${it.message}") }
     }
 
     private const val HEX = 16

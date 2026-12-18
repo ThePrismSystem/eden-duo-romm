@@ -206,6 +206,8 @@ object FileUtil {
             )
         }
 
+        org.yuzu.yuzu_emu.romm.RomMLibraryRules.fileName(uri.toString())?.let { return it } // RomM
+
         val resolver = YuzuApplication.appContext.contentResolver
         val columns = arrayOf(
             DocumentsContract.Document.COLUMN_DISPLAY_NAME

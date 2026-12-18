@@ -3,6 +3,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <!-- RomM: Eden's own wording for the RomM kit's screens. -->
 <resources>
+    <string name="romm_addons_loading">Loading updates and DLC from RomM (%1$d of %2$d)</string>
+    <string name="romm_addons_unreachable">Can\'t reach RomM, so this game\'s updates and DLC there aren\'t listed</string>
     <string name="romm_settings_description">Stream games, updates and DLC from your RomM server and sync saves with it</string>
     <string name="romm_step_found">Found %1$d Switch games</string>
     <string name="romm_sync_saves_description">Save data of every game that is also in your RomM library, for the active user profile.</string>

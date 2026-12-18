@@ -21,6 +21,13 @@ object RomMLibraryRules {
 
     fun isSupportedFileName(name: String): Boolean = RomMPaths.hasExtension(name, STREAMABLE_EXTENSIONS)
 
+    /** Whether a listed game can be started: RomM games are streamed, so they have no file to look for. */
+    fun isPlayable(path: String, isOnDevice: () -> Boolean): Boolean = RomMPaths.isRomMPath(path) || isOnDevice()
+
+    /** A game's own square icon, like every other game in the list, or RomM's cover if it can't be read. */
+    fun iconOrCover(icon: ByteArray, cover: () -> ByteArray?): ByteArray =
+        if (icon.isNotEmpty()) icon else cover() ?: icon
+
     /** The title ID in a file name's `[01XXXXXXXXXXXXXX]` tag, upper-cased; null without one. */
     fun titleIdFromFileName(name: String): String? = TITLE_ID.find(name)?.groupValues?.get(1)?.uppercase()
 
@@ -41,6 +48,15 @@ object RomMLibraryRules {
         path = file.path,
         programId = titleId?.toLong(16)?.toString() ?: UNKNOWN_PROGRAM_ID,
     )
+
+    /** The game at a RomM path; null if it isn't in the catalog, or for any other path. */
+    fun gameAt(path: String, catalog: List<RomMFile>, read: Map<Long, String>): Game? {
+        val id = RomMPaths.fileId(path) ?: return null
+        return catalog.firstOrNull { it.fileId == id }?.let { gameFor(it, titleId(it, read)) }
+    }
+
+    /** The file name in a RomM path; null for any other path. */
+    fun fileName(path: String): String? = path.takeIf(RomMPaths::isRomMPath)?.substringAfterLast('/')
 
     private fun localKey(game: Game): String? = game.programIdHex.takeIf { it.length == 16 }
 

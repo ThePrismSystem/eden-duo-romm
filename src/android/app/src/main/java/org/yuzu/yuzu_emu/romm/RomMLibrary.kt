@@ -20,9 +20,12 @@ import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import io.github.theprismsystem.romm.ui.RomMSettingsActivity
+import org.yuzu.yuzu_emu.NativeLibrary
 import org.yuzu.yuzu_emu.R
+import org.yuzu.yuzu_emu.duo.GameIconCache
 import org.yuzu.yuzu_emu.model.Game
 import org.yuzu.yuzu_emu.model.HomeSetting
+import org.yuzu.yuzu_emu.utils.GameIconUtils
 import org.yuzu.yuzu_emu.utils.GameMetadata
 import java.io.File
 
@@ -87,7 +90,20 @@ object RomMLibrary {
             ids = readTitleIds(missing, ids)
             recordScan(catalog, ids)
         }
-        return RomMLibraryRules.remoteGames(local, catalog, ids)
+        val games = RomMLibraryRules.remoteGames(local, catalog, ids)
+        // Games shown before RomM connected couldn't be read for their icon yet.
+        if (RomMManager.isConnected()) games.filterNot(GameIconCache::has).forEach(GameIconUtils::refreshGameIcon)
+        return games
+    }
+
+    /**
+     * The RomM game a home screen shortcut or another app opens, from the stored catalog, as RomM
+     * only connects when the game boots; null for any other path. Blocking.
+     */
+    fun gameAt(path: String): Game? {
+        if (!RomMPaths.isRomMPath(path) || !RomMManager.isInitialized) return null
+        RomMManager.gamePaths()
+        return RomMLibraryRules.gameAt(path, RomMManager.catalog, ids())
     }
 
     /** A RomM game's title ID, from its file name or as read from the game; null if unknown. */
@@ -98,9 +114,15 @@ object RomMLibrary {
     fun romIdFor(game: Game): Long? =
         RomMManager.romIdFor(game.path, game.programIdHex.takeIf { it.length == TITLE_ID_LENGTH })
 
-    /** RomM's cover for a RomM game; null for other games or when RomM has none. Blocking. */
-    fun coverBytes(game: Game): ByteArray? {
-        if (!isRomMGame(game) || !RomMManager.isInitialized) return null
+    /** A RomM game's own icon, kept on the device once read; RomM's cover if it has none. Blocking. */
+    fun iconBytes(game: Game): ByteArray {
+        val icon = runCatching { NativeLibrary.readGameIcon(game.path) }.getOrDefault(ByteArray(0))
+        GameIconCache.store(game, icon)
+        return RomMLibraryRules.iconOrCover(icon) { coverBytes(game) }
+    }
+
+    private fun coverBytes(game: Game): ByteArray? {
+        if (!RomMManager.isInitialized) return null
         val romId = RomMManager.fileForPath(game.path)?.romId ?: return null
         return runCatching { RomMCovers.coverFile(romId)?.readBytes() }.getOrNull()
     }

@@ -123,6 +123,7 @@ object GameHelper {
             // info, unless a game is booting or running off these entries.
             if (!emulationActive) {
                 NativeLibrary.clearFilesystemProvider()
+                org.yuzu.yuzu_emu.romm.RomMAddOns.onContentCleared() // RomM
                 libraryScanCompleted = false
             }
             mountExternalContentDirectories(mountedContainerUris)
