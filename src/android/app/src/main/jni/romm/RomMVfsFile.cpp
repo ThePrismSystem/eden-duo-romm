@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "core/file_sys/romm_files.h"
+#include "core/file_sys/vfs/vfs_vector.h"
 
 namespace RomM {
 
@@ -26,8 +27,9 @@ bool VfsFile::Resize(std::size_t) {
     return false;
 }
 
+// An empty folder: Eden looks for other files in it when it can't tell what this one is.
 FileSys::VirtualDir VfsFile::GetContainingDirectory() const {
-    return nullptr;
+    return std::make_shared<FileSys::VectorVfsDirectory>();
 }
 
 bool VfsFile::IsWritable() const {
