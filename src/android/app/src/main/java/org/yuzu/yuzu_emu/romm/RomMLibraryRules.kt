@@ -64,7 +64,8 @@ object RomMLibraryRules {
     fun remoteGames(local: List<Game>, catalog: List<RomMFile>, read: Map<Long, String>): List<Game> {
         val remote = catalog.map { gameFor(it, titleId(it, read)) }
         val all = local + remote
-        val shown = RomMGameList.hideRemoteDuplicates(all, { it.path }, ::localKey)
+        val romIds = catalog.associate { it.fileId to it.romId }
+        val shown = RomMGameList.hideRemoteDuplicates(all, romIds, { it.path }, ::localKey)
         return shown.filter { RomMPaths.isRomMPath(it.path) }
     }
 

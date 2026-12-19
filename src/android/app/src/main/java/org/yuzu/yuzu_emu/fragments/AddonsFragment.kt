@@ -66,13 +66,16 @@ class AddonsFragment : Fragment() {
 
         binding.toolbarAddons.title = getString(R.string.addons_game, args.game.title)
 
+        val addonAdapter = AddonAdapter(addonViewModel)
+        val rommMods = org.yuzu.yuzu_emu.romm.RomMModsSection(this, args.game, addonViewModel) // RomM
         binding.listAddons.apply {
             layoutManager = LinearLayoutManager(requireContext())
-            adapter = AddonAdapter(addonViewModel)
+            adapter = androidx.recyclerview.widget.ConcatAdapter(addonAdapter, rommMods.adapter)
         }
+        rommMods.watch(viewLifecycleOwner)
 
         addonViewModel.addonList.collect(viewLifecycleOwner) {
-            (binding.listAddons.adapter as AddonAdapter).submitList(it)
+            addonAdapter.submitList(it)
         }
         addonViewModel.showModInstallPicker.collect(
             viewLifecycleOwner,
