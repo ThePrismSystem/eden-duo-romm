@@ -19,6 +19,7 @@
 Eden Duo RomM adds [RomM](https://github.com/rommapp/romm) to Eden Duo. Sign in to your RomM server under Settings > RomM, and the Switch games in your RomM library show up in the game list beside the ones on the device. They stream while you play, through [RomM-On-Demand](https://github.com/ThePrismSystem/RomM-On-Demand), so nothing has to be copied to the device first.
 
 - Updates and DLC in a RomM game's folder are streamed too, for streamed games and for games on the device. A game that is both on the device and in RomM shows once, as the local copy.
+- Mods in a RomM game's `mod` folder are listed in its Add-ons. Tapping one downloads and installs it. It has to be a ZIP archive.
 - Saves sync with RomM for the active user profile. RomM's save comes down before the game starts and the device's save goes up when it stops. When RomM has a save this device hasn't seen, you pick which one to play with; "RomM saves" in a game's properties opens the same choice at any time.
 - Streamed data stays in a RAM cache (1 to 8 GB) and a storage cache (1 to 20 GB, on internal storage or an SD card). A game that fits in the storage cache is downloaded whole while you play.
 - "Show RomM Streaming Stats", with the performance overlay options, shows how much of the game is cached, the download speed and any waits on the network.
