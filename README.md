@@ -22,6 +22,7 @@ Eden Duo RomM adds [RomM](https://github.com/rommapp/romm) to Eden Duo. Sign in 
 - Mods in a RomM game's `mod` folder are listed in its Add-ons. Tapping one downloads and installs it. It has to be a ZIP archive.
 - Saves sync with RomM for the active user profile. RomM's save comes down before the game starts and the device's save goes up when it stops. When RomM has a save this device hasn't seen, you pick which one to play with; "RomM saves" in a game's properties opens the same choice at any time.
 - Streamed data stays in a RAM cache (1 to 8 GB) and a storage cache (1 to 20 GB, on internal storage or an SD card). A game that fits in the storage cache is downloaded whole while you play.
+- The app keeps the order in which a game reads its data at the start as a private note of the game in RomM (tag `read-order`), so its first start on another device loads faster. It adds the note after 150 seconds of play if the game has none for these files.
 - "Show RomM Streaming Stats", with the performance overlay options, shows how much of the game is cached, the download speed and any waits on the network.
 
 It installs beside Eden Duo as its own app (`io.github.theprismsystem.edenduoromm`), and its updater follows this repository's releases. Release tags name the Eden Duo release they are based on, such as `v1.4.2-romm.1`.
