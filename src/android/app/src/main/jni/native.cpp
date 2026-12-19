@@ -104,6 +104,7 @@ extern "C" {
 #include "video_core/vulkan_common/vulkan_surface.h"
 #include "video_core/shader_notify.h"
 #include "network/announce_multiplayer_session.h"
+#include "RomMEngine.h" // RomM
 
 #ifdef ENABLE_WEB_SERVICE
 import web_service;
@@ -1007,6 +1008,7 @@ void Java_org_yuzu_yuzu_1emu_NativeLibrary_pauseEmulation(JNIEnv* env, jclass cl
 }
 
 void Java_org_yuzu_yuzu_1emu_NativeLibrary_stopEmulation(JNIEnv* env, jclass clazz) {
+    RomM::QuitGame(); // RomM: emulation can't stop while one of its threads waits for the server
     EmulationSession::GetInstance().HaltEmulation();
 }
 
