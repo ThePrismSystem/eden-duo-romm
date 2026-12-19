@@ -5,6 +5,17 @@
 <resources>
     <string name="romm_addons_loading">Loading updates and DLC from RomM (%1$d of %2$d)</string>
     <string name="romm_addons_unreachable">Can\'t reach RomM, so this game\'s updates and DLC there aren\'t listed</string>
+    <string name="romm_mod_available">On RomM, %1$s. Tap to install</string>
+    <string name="romm_mod_cancelled">The mod was not installed</string>
+    <string name="romm_mod_download_failed">The download from RomM failed: %1$s</string>
+    <string name="romm_mod_failed">Couldn\'t install the mod</string>
+    <string name="romm_mod_installed">Installed %1$s</string>
+    <string name="romm_mod_installing">Installing a mod from RomM</string>
+    <string name="romm_mod_linked_folder">Mods from RomM can\'t be installed while this game\'s add-on folder is a linked folder.</string>
+    <string name="romm_mod_no_space">The mod needs %1$s, and only %2$s is free.</string>
+    <string name="romm_mod_nothing_to_install">The archive has no romfs, exefs or cheats folder, so there is nothing Eden can load.</string>
+    <string name="romm_mod_only_zip">On RomM. Only mods in ZIP archives can be installed from here</string>
+    <string name="romm_mods_installed">Installed %1$s. Turn off the ones you don\'t want</string>
     <string name="romm_settings_description">Stream games, updates and DLC from your RomM server and sync saves with it</string>
     <string name="romm_step_found">Found %1$d Switch games</string>
     <string name="romm_sync_saves_description">Save data of every game that is also in your RomM library, for the active user profile.</string>
